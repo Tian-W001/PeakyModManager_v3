@@ -186,9 +186,7 @@
       "Lindverne": "林德薇恩·挽昼",
       "Eldreda": "艾尔妲·挽昼",
       "Robin": "知更鸟",
-      "Kafka": "Kafka",
-      "Cecilia": "塞西莉亚·罗蕾",
-      "Hugie": "休琪·赫蒙德"
+      "Kafka": "Kafka"
     },
     "nicknames": {
       "Unknown": "未知角色",
@@ -260,9 +258,7 @@
       "Lindverne": "林德薇恩",
       "Eldreda": "艾尔妲",
       "Robin": "知更鸟",
-      "Kafka": "卡芙卡",
-      "Cecilia": "塞西莉亚",
-      "Hugie": "休琪"
+      "Kafka": "卡芙卡"
     },
     "outfits": {
       "Unknown": {},
@@ -507,13 +503,6 @@
         "2": "银河律动"
       },
       "Kafka": {
-        "1": "默认服装"
-      },
-      "Cecilia": {
-        "1": "默认服装",
-        "2": "服装1"
-      },
-      "Hugie": {
         "1": "默认服装"
       }
     }

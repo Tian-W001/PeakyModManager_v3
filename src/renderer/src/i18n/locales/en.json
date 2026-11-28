@@ -186,9 +186,7 @@
       "Lindverne": "Lindverne SunBringer",
       "Eldreda": "Eldreda SunBringer",
       "Robin": "Robin",
-      "Kafka": "Kafka",
-      "Cecilia": "Cecilia Lorei",
-      "Hugie": "Hugie Hermond"
+      "Kafka": "Kafka"
     },
     "nicknames": {
       "Unknown": "Unknown",
@@ -260,9 +258,7 @@
       "Lindverne": "Lindverne",
       "Eldreda": "Eldreda",
       "Robin": "Robin",
-      "Kafka": "Kafka",
-      "Cecilia": "Cecilia",
-      "Hugie": "Hugie"
+      "Kafka": "Kafka"
     },
     "outfits": {
       "Unknown": {},
@@ -507,13 +503,6 @@
         "2": "Cosmic Beat"
       },
       "Kafka": {
-        "1": "Default outfit"
-      },
-      "Cecilia": {
-        "1": "Default outfit",
-        "2": "Outfit 1"
-      },
-      "Hugie": {
         "1": "Default outfit"
       }
     }

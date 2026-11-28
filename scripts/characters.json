@@ -1327,43 +1327,5 @@
         "zh": "默认服装"
       }
     ]
-  },
-  {
-    "id": "Cecilia",
-    "nicknames": {
-      "en": "Cecilia",
-      "zh": "塞西莉亚"
-    },
-    "fullnames": {
-      "en": "Cecilia Lorei",
-      "zh": "塞西莉亚·罗蕾"
-    },
-    "outfits": [
-      {
-        "en": "Default outfit",
-        "zh": "默认服装"
-      },
-      {
-        "en": "Outfit 1",
-        "zh": "服装1"
-      }
-    ]
-  },
-  {
-    "id": "Hugie",
-    "nicknames": {
-      "en": "Hugie",
-      "zh": "休琪"
-    },
-    "fullnames": {
-      "en": "Hugie Hermond",
-      "zh": "休琪·赫蒙德"
-    },
-    "outfits": [
-      {
-        "en": "Default outfit",
-        "zh": "默认服装"
-      }
-    ]
   }
 ]
