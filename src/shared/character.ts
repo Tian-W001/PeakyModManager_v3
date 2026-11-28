@@ -70,6 +70,8 @@ const characterNameList = [
   "Eldreda",
   "Robin",
   "Kafka",
+  "Cecilia",
+  "Hugie",
   // AUTO-GENERATED-END
 ] as const;
 
