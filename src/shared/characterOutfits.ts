@@ -72,4 +72,6 @@ export const characterOutfitCounts: Record<Character, number> = {
   Eldreda: 2,
   Robin: 2,
   Kafka: 1,
+  Cecilia: 2,
+  Hugie: 1,
 };
