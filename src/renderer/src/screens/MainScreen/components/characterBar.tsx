@@ -1,17 +1,13 @@
 import styles from "./characterBar.module.css";
 import OutfitDropdown from "./outfitDropdown";
-import { memo, useEffect, useRef } from "react";
+import { memo, useCallback, useEffect, useRef } from "react";
 import clsx from "clsx";
 import { Character } from "@shared/character";
 import charActiveMask from "@renderer/assets/character_active_mask.png";
 import { useAppDispatch, useAppSelector } from "@renderer/redux/hooks";
 import { selectSelectedCharacter, setSelectedCharacter, selectSelectedMenuItem } from "@renderer/redux/slices/uiSlice";
 import { TiChevronLeft, TiChevronRight } from "react-icons/ti";
-import {
-  characterBarImageList,
-  getCharacterImagePath,
-  preloadCharacterBarImages,
-} from "@renderer/utils/characterImages";
+import { characterBarImageList, getCharacterImagePath } from "@renderer/utils/characterImages";
 
 const CharacterBarItem = memo(
   ({
@@ -54,16 +50,11 @@ CharacterBarItem.displayName = "CharacterBarItem";
 
 const CharacterBar = ({ className }: { className?: string }) => {
   const isVisible = useAppSelector(selectSelectedMenuItem) === "Character";
-  useEffect(() => {
-    const timeoutId = window.setTimeout(() => {
-      preloadCharacterBarImages();
-    }, 500);
-    return () => window.clearTimeout(timeoutId);
-  }, []);
   const dispatch = useAppDispatch();
   const selectedCharacter = useAppSelector(selectSelectedCharacter);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const wasVisibleRef = useRef(false);
+
   useEffect(() => {
     const becameVisible = isVisible && !wasVisibleRef.current;
     wasVisibleRef.current = isVisible;
@@ -115,9 +106,12 @@ const CharacterBar = ({ className }: { className?: string }) => {
     }
   };
 
-  const handleSelectCharacter = (character: Character | "All") => {
-    dispatch(setSelectedCharacter(character));
-  };
+  const handleSelectCharacter = useCallback(
+    (character: Character | "All") => {
+      dispatch(setSelectedCharacter(character));
+    },
+    [dispatch]
+  );
 
   return (
     <div className={clsx(styles.bar, isVisible && styles.visible, className)}>

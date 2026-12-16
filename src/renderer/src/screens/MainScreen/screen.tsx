@@ -28,9 +28,7 @@ const MainScreen: React.FC = () => {
           <Menu className="w-70" />
           <div className="group relative flex h-full flex-1 flex-col overflow-hidden" id="card-grid-area">
             <CharacterBar className="absolute top-0 left-0 z-10 mt-(--character-bar-offset) h-14 w-full max-w-[80%] [--character-bar-offset:1rem]" />
-            <ModCardGrid
-              className={`min-h-0 w-full flex-1 transition-[margin] duration-300 ease-out ${isCharacterMenu ? "mt-18" : "mt-0"}`}
-            />
+            <ModCardGrid className={`min-h-0 w-full flex-1 ${isCharacterMenu ? "mt-18" : "mt-0"}`} />
             <img
               src={proxyCheering}
               alt="Proxy Cheering"
