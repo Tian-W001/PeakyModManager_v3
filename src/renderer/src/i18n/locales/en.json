@@ -186,7 +186,8 @@
       "Lindverne": "Lindverne SunBringer",
       "Eldreda": "Eldreda SunBringer",
       "Robin": "Robin",
-      "Kafka": "Kafka"
+      "Kafka": "Kafka",
+      "Cecilia": "Cecilia Lorei"
     },
     "nicknames": {
       "Unknown": "Unknown",
@@ -258,7 +259,8 @@
       "Lindverne": "Lindverne",
       "Eldreda": "Eldreda",
       "Robin": "Robin",
-      "Kafka": "Kafka"
+      "Kafka": "Kafka",
+      "Cecilia": "Cecilia"
     },
     "outfits": {
       "Unknown": {},
@@ -504,6 +506,10 @@
       },
       "Kafka": {
         "1": "Miststalker"
+      },
+      "Cecilia": {
+        "1": "Default Outfit",
+        "2": "Tidestained Melody"
       }
     }
   }
