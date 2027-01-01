@@ -1327,5 +1327,26 @@
         "zh": "迷雾猎影"
       }
     ]
+  },
+  {
+    "id": "Cecilia",
+    "nicknames": {
+      "en": "Cecilia",
+      "zh": "塞西莉亚"
+    },
+    "fullnames": {
+      "en": "Cecilia Lorei",
+      "zh": "塞西莉亚·罗蕾"
+    },
+    "outfits": [
+      {
+        "en": "Default Outfit",
+        "zh": "默认时装"
+      },
+      {
+        "en": "Tidestained Melody",
+        "zh": "汐色澜音"
+      }
+    ]
   }
 ]
