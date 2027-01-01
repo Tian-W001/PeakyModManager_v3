@@ -59,11 +59,11 @@ Character ID: `<ID>`
 
 - [ ] Fullname (en/zh)
 - [ ] Nickname (en/zh)
-- [ ] Character image: `character_images/<ID>.png`
+- [ ] Character image
 - [ ] Avatar
 - [ ] Outfit count: <N>
 - [ ] Outfit names (en/zh) (placeholder): ...
-- [ ] Outfit icons: `outfit_icons/<ID>-1.webp` ...
+- [ ] Outfit icons
 
 Notes / sources:
 - 
@@ -71,9 +71,23 @@ Notes / sources:
 
 已经由用户提供并完成的项目可以直接勾选；其余保持未勾选。
 
-- 图片项填写实际文件引用（如 `character_images/<ID>.png`、`outfit_icons/<ID>-1.webp`）；找到并加入项目后勾选，缺失则保持未勾选。
+- 图片不能只写路径，也不要内嵌图片：资产提交并推送到角色分支后，在 Issue 中用 Markdown 链接指向固定 commit SHA 的 GitHub 文件页（避免分支删除后链接失效）：
+  - `- [x] Character image: [<ID>.png](https://github.com/<owner>/<repo>/blob/<commit-sha>/src/renderer/src/assets/character_images/<ID>.png)`
+  - `- [x] Outfit icons: [<ID>-1.webp](https://github.com/<owner>/<repo>/blob/<commit-sha>/src/renderer/src/assets/outfit_icons/<ID>-1.webp)`
+- 当有多个 outfits 时，`Outfit names` 和 `Outfit icons` 的每一项都要各占一行子列表并带独立 checkbox（`[x]` 表示该套名称/图标已找到，`[ ]` 表示缺失或仍是占位名），不要写在同一行；父项只要还有未完成项就保持 `[ ]`，全部完成才 `[x]`。只有一个 outfit 时才写在主项同一行。多套时装/图标格式示例：
+
+```markdown
+- [ ] Outfit names (en/zh) (placeholder):
+  - [ ] Default Outfit / 默认时装 (placeholder)
+  - [x] Tidestained Melody / 汐色澜音
+- [ ] Outfit icons:
+  - [x] [<ID>-1.webp](https://github.com/<owner>/<repo>/blob/<commit-sha>/src/renderer/src/assets/outfit_icons/<ID>-1.webp)
+  - [ ] `<ID>-2.webp` (missing)
+```
+
+- 缺失的图片（包括头像和额外时装图标）保持未勾选，不要放占位图。
 - 使用 `Default Outfit` / `默认时装` 或 `Outfit 1` / `时装 1` 等占位时装名时，保留 `(placeholder)` 且不要勾选该项；找到真实名称后替换并勾选。
-- 全部完成后在 `Notes / sources` 补上 Draft PR 编号和来源。
+- 全部完成后在 `Notes / sources` 只补一行 `- Draft PR: #<number>`；来源和缺失项说明放在 PR 描述中，不要写进 Issue 正文。
 
 ### 2. 查找角色资料
 
