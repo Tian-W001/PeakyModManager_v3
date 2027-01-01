@@ -186,7 +186,8 @@
       "Lindverne": "林德薇恩·挽昼",
       "Eldreda": "艾尔妲·挽昼",
       "Robin": "知更鸟",
-      "Kafka": "卡芙卡"
+      "Kafka": "卡芙卡",
+      "Hugie": "休琪·赫蒙德"
     },
     "nicknames": {
       "Unknown": "未知角色",
@@ -258,7 +259,8 @@
       "Lindverne": "林德薇恩",
       "Eldreda": "艾尔妲",
       "Robin": "知更鸟",
-      "Kafka": "卡芙卡"
+      "Kafka": "卡芙卡",
+      "Hugie": "休琪"
     },
     "outfits": {
       "Unknown": {},
@@ -504,6 +506,9 @@
       },
       "Kafka": {
         "1": "迷雾猎影"
+      },
+      "Hugie": {
+        "1": "默认时装"
       }
     }
   }
