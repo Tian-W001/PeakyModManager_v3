@@ -45,31 +45,35 @@ git switch -c update-characters/<character-slug> origin/main
 
 若工作区不干净，先停下并询问用户，或使用独立 worktree；不要 stash/丢弃用户改动。
 
-在仓库根目录创建 GitHub TODO Issue（本流程中的 TODO 即带 checklist 的 Issue）。把下方模板保存到仓库外的临时文件（例如 `$env:TEMP\character-todo.md`），再执行：
+在仓库根目录创建 GitHub TODO Issue（本流程中的 TODO 即带 checklist 的 Issue）。先确保有角色更新专用标签，再带上 `character` 标签创建 Issue，避免与普通功能/问题 Issue 混在一起。把下方模板保存到仓库外的临时文件（例如 `$env:TEMP\character-todo.md`），再执行：
 
 ```powershell
-gh issue create --title "Update character: <ID>" --body-file "$env:TEMP\character-todo.md"
+gh label create character --color 0E8A16 --description "Character metadata and asset updates" --force
+gh issue create --title "Update character: <ID>" --label character --body-file "$env:TEMP\character-todo.md"
 ```
 
 Issue 模板：
 
 ```markdown
-New character: `<ID>`(已存在角色写 Update existing character)
+Character ID: `<ID>`
 
-- [ ] Official full name (en/zh)
+- [ ] Fullname (en/zh)
 - [ ] Nickname (en/zh)
 - [ ] Character image: `character_images/<ID>.png`
-- [ ] Avatar: `avatars/character_avatars/<ID>.webp`
-- [ ] Outfit count and names in `scripts/characters.json`
-- [ ] Outfit icons: `outfit_icons/<ID>-1.webp` ... `<ID>-<N>.webp`
-- [ ] Run character generation and image normalization
-- [ ] Validation and draft PR
+- [ ] Avatar
+- [ ] Outfit count: <N>
+- [ ] Outfit names (en/zh) (placeholder): ...
+- [ ] Outfit icons: `outfit_icons/<ID>-1.webp` ...
 
 Notes / sources:
 - 
 ```
 
 已经由用户提供并完成的项目可以直接勾选；其余保持未勾选。
+
+- 图片项填写实际文件引用（如 `character_images/<ID>.png`、`outfit_icons/<ID>-1.webp`）；找到并加入项目后勾选，缺失则保持未勾选。
+- 使用 `Default Outfit` / `默认时装` 或 `Outfit 1` / `时装 1` 等占位时装名时，保留 `(placeholder)` 且不要勾选该项；找到真实名称后替换并勾选。
+- 全部完成后在 `Notes / sources` 补上 Draft PR 编号和来源。
 
 ### 2. 查找角色资料
 
@@ -92,9 +96,10 @@ Notes / sources:
 5. **时装名称与数量**：
    - 优先从官网、游戏内公告或 wiki 查时装列表及中英文名。
    - **时装数量大概率查不到：查不到时只写一套默认时装，不要生成 `Outfit 1` 等占位条目。**
-   - 默认时装固定为 `Default Outfit` / `默认时装`；只有确认存在额外时装时才追加到数组末尾，额外时装名称未知时再使用 `Outfit 1` / `时装 1`、`Outfit 2` / `时装 2` 占位：
+   - **默认时装最终也有名称**；查不到时先用占位名 `Default Outfit` / `默认时装`，但**默认时装占位名算缺失项**，Issue/PR 中不能勾选完成，后续找到真实名称后要替换。
+   - 只有确认存在额外时装时才追加到数组末尾；额外时装名称未知时再使用占位名 `Outfit 1` / `时装 1`、`Outfit 2` / `时装 2`，同样算缺失项：
 
-     | `outfits` 下标 / `outfitId` | 英文默认名 | 中文默认名 |
+     | `outfits` 下标 / `outfitId` | 英文占位名 | 中文占位名 |
      | --- | --- | --- |
      | `0` / `1`（默认时装） | `Default Outfit` | `默认时装` |
      | `1` / `2`（仅确认存在时） | `Outfit 1` | `时装 1` |
@@ -106,7 +111,7 @@ Notes / sources:
    - 运行 `npm run resize:images` 会生成同名 `.webp`（250×270，透明补边）。脚本不会删除源 PNG/JPG；转换成功后删除源文件，目录中只保留 `.webp`。
    - 找不到某套图标时保持 Issue 未完成，缺失图标会回退到 `Unknown.webp`。
 
-对于无法确认的名称字段，不要留空字符串或臆造翻译：全名缺失时用角色 ID 占位，其他名称缺失时可用已确认名称或角色 ID 占位，并在 Issue 中标记为待补全。
+对于无法确认的名称字段，不要留空字符串或臆造翻译：全名缺失时用角色 ID 占位，其他名称缺失时可用已确认名称或角色 ID 占位，并在 Issue 中标记为待补全。凡使用 `Default Outfit` / `默认时装`、`Outfit 1` / `时装 1` 等占位名的时装都算名称缺失，不能勾选完成。
 
 ### 3. 更新 `scripts/characters.json`
 
@@ -178,7 +183,7 @@ git push -u origin update-characters/<character-slug>
 创建 Draft PR。把下方模板保存到仓库外的临时文件（例如 `$env:TEMP\character-pr.md`），再执行：
 
 ```powershell
-gh pr create --draft --base main --head update-characters/<character-slug> `
+gh pr create --draft --base main --label character --head update-characters/<character-slug> `
   --title "Add <ID> character" --body-file "$env:TEMP\character-pr.md"
 ```
 
