@@ -186,7 +186,8 @@
       "Lindverne": "Lindverne SunBringer",
       "Eldreda": "Eldreda SunBringer",
       "Robin": "Robin",
-      "Kafka": "Kafka"
+      "Kafka": "Kafka",
+      "Hugie": "Hugie Hermond"
     },
     "nicknames": {
       "Unknown": "Unknown",
@@ -258,7 +259,8 @@
       "Lindverne": "Lindverne",
       "Eldreda": "Eldreda",
       "Robin": "Robin",
-      "Kafka": "Kafka"
+      "Kafka": "Kafka",
+      "Hugie": "Hugie"
     },
     "outfits": {
       "Unknown": {},
@@ -504,6 +506,9 @@
       },
       "Kafka": {
         "1": "Miststalker"
+      },
+      "Hugie": {
+        "1": "Default Outfit"
       }
     }
   }

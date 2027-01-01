@@ -1327,5 +1327,22 @@
         "zh": "迷雾猎影"
       }
     ]
+  },
+  {
+    "id": "Hugie",
+    "nicknames": {
+      "en": "Hugie",
+      "zh": "休琪"
+    },
+    "fullnames": {
+      "en": "Hugie Hermond",
+      "zh": "休琪·赫蒙德"
+    },
+    "outfits": [
+      {
+        "en": "Default Outfit",
+        "zh": "默认时装"
+      }
+    ]
   }
 ]
