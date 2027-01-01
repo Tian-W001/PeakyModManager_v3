@@ -201,26 +201,16 @@ gh pr create --draft --base main --label character --head update-characters/<cha
   --title "Add <ID> character" --body-file "$env:TEMP\character-pr.md"
 ```
 
-PR 模板：
+PR 模板（只列出本次放了什么，不要写 Summary/Sources/TODO 等项目）：
 
 ```markdown
-## Summary
-- Add/update `<ID>` character metadata.
-- Add available character assets.
-
-## Sources
-- Official EN:
-- Official ZH:
-- Fandom / wiki:
-
-## TODO
-- [x] Completed items
-- [ ] Remaining items (if any)
-
-Refs #<issue-number>
+- Add/update `<ID>` metadata in `scripts/characters.json`.
+- Add `character_images/<ID>.png`.
+- Add `outfit_icons/<ID>-1.webp`.
+- Regenerate character list, outfit counts, and i18n files.
 ```
 
-- 全部数据齐全时可用 `Closes #<issue-number>`；仍有未完成项时用 `Refs #<issue-number>`，并保留 Issue 打开。
-- 结束时把 Issue checklist 更新为实际完成状态，并留下 PR 链接；缺失项明确说明。
+- 按实际提交内容增删条目；不要写 Sources、TODO、缺失项说明或 `Refs`/`Closes`。Issue 的 `Notes / sources` 中保留 Draft PR 链接即可。
+- 结束时只把 Issue checklist 更新为实际完成状态，并保留 Draft PR 链接。
 - 保持 Draft 状态，不要自行标记 Ready、合并或关闭 Issue，除非用户明确要求。
 - 用户后续补充缺失信息时，在同一个分支和 PR 上继续修改、重新验证并更新 Issue checklist。
